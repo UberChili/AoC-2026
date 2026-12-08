@@ -4,6 +4,7 @@ import "core:fmt"
 import "core:os"
 import "core:strings"
 
+
 read_file_and_get_map :: proc(filepath: string) -> [dynamic]string {
 	data, err := os.read_entire_file(filepath, context.allocator)
 	if err != nil {
@@ -21,18 +22,15 @@ read_file_and_get_map :: proc(filepath: string) -> [dynamic]string {
 	return m
 }
 
-main :: proc() {
-	m := read_file_and_get_map("input.txt")
-	defer delete(m)
-
+part1 :: proc(m: [dynamic]string) -> int {
 	squares_count := 0
 
-	// We need a "main" loop that traverses the entire grid, so this couple of nested for's
-	for y in 0..< len(m) {
+	// We need a "main" loop that traverses the entire grid, so the following nested loops
+	for y in 0 ..< len(m) {
 		for ch, x_in in m[y] {
 			if ch == '#' {
 				// remaining := m[y][x_in + 1:]
-				for r_ch, r_ch_in in m[y][x_in+1:] {
+				for r_ch, r_ch_in in m[y][x_in + 1:] {
 					if r_ch == '#' {
 						x2 := x_in + 1 + r_ch_in
 						distance := x2 - x_in
@@ -51,5 +49,33 @@ main :: proc() {
 			}
 		}
 	}
-	fmt.println("Squares:", squares_count)
+	return squares_count
+}
+
+part2 :: proc(m: [dynamic]string) -> int {
+	squares_count := 0
+
+	for y in 0 ..< len(m) {
+		for p1, p1_i in m[y] {
+			if p1 == '#' {
+				for p2, p2_i in m[y][p1_i + 1:] {
+					if p2 == '#' {
+						// TODO
+					}
+				}
+			}
+		}
+	}
+
+	return squares_count + part1(m)
+}
+
+main :: proc() {
+	filepath := os.args[1]
+
+	m := read_file_and_get_map(filepath)
+	defer delete(m)
+
+
+	fmt.println("Squares:", part1(m))
 }
