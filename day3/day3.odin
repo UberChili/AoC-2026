@@ -55,18 +55,30 @@ part1 :: proc(m: [dynamic]string) -> int {
 part2 :: proc(m: [dynamic]string) -> int {
 	squares_count := 0
 
-	for y in 0 ..< len(m) {
-		for p1, p1_i in m[y] {
-			if p1 == '#' {
-				for p2, p2_i in m[y][p1_i + 1:] {
-					if p2 == '#' {
-						// TODO
-					}
+	for r1 in 0 ..< len(m) {
+		for c1 in 0 ..< len(m[r1]) {
+			if m[r1][c1] != '#' do continue
+			// P1 = (r1, c1)
+
+			for r2 in 0 ..< len(m) {
+				for c2 in 0 ..< len(m[r2]) {
+					if m[r2][c2] != '#' do continue
+					if r1 == r2 && c1 == c2 do continue // Same #, skip
+					// P2 = (r2, c2)
+
+					rows_down := r2 - r1
+					cols_down := c2 - c1
+
+					// TODO
+					// turn it, find the other two corners
+					// check they're inside the grid and both '#'
 				}
 			}
+
 		}
 	}
 
+	// Add this count to the normal count of rect aligned squares from part 1
 	return squares_count + part1(m)
 }
 
